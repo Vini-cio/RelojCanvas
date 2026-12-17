@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reloj</title>
+    <meta name="description" content="Reloj analógico en canvas con relojes mundiales, cronómetro y temporizador.">
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body data-estilo="clasico">
+    <!-- Fondo: cielo estrellado animado (js/cielo.js) -->
+    <canvas id="cielo" aria-hidden="true"></canvas>
+
+    <div class="app">
+        <header class="cabecera">
+            <h1>Reloj</h1>
+            <nav class="pestanas" role="tablist" aria-label="Secciones">
+                <button role="tab" id="tab-reloj" data-panel="reloj" aria-controls="panel-reloj" aria-selected="true">Reloj</button>
+                <button role="tab" id="tab-mundo" data-panel="mundo" aria-controls="panel-mundo" aria-selected="false" tabindex="-1">Mundo</button>
+                <button role="tab" id="tab-crono" data-panel="crono" aria-controls="panel-crono" aria-selected="false" tabindex="-1">Cronómetro</button>
+                <button role="tab" id="tab-temp" data-panel="temp" aria-controls="panel-temp" aria-selected="false" tabindex="-1">Temporizador</button>
+            </nav>
+        </header>
+
+        <main>
+            <!-- ========== RELOJ ========== -->
+            <section id="panel-reloj" class="panel panel--reloj" role="tabpanel" aria-labelledby="tab-reloj">
+                <div class="esfera">
+                    <canvas id="reloj-principal" role="img" aria-label="Reloj analógico"></canvas>
+                </div>
+
+                <div class="tarjeta digital">
+                    <p class="digital__hora" id="hora" aria-live="off"></p>
+                    <p class="digital__fecha" id="fecha"></p>
+                    <p class="digital__extra" id="extra"></p>
+
+                    <div class="ajustes">
+                        <div class="segmentado" role="radiogroup" aria-label="Estilo del reloj">
+                            <button role="radio" data-estilo="clasico">Clásico</button>
+                            <button role="radio" data-estilo="minimal">Minimalista</button>
+                            <button role="radio" data-estilo="neon">Neón</button>
+                        </div>
+                        <label class="interruptor">
+                            <input type="checkbox" id="formato24">
+                            <span>24 h</span>
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========== MUNDO ========== -->
+            <section id="panel-mundo" class="panel" role="tabpanel" aria-labelledby="tab-mundo" hidden>
+                <div class="mundo" id="mundo"></div>
+                <form class="tarjeta anadir" id="form-ciudad">
+                    <label for="select-ciudad">Añadir ciudad</label>
+                    <select id="select-ciudad"></select>
+                    <button type="submit" class="boton boton--primario">Añadir</button>
+                </form>
+            </section>
+
+            <!-- ========== CRONÓMETRO ========== -->
+            <section id="panel-crono" class="panel panel--centro" role="tabpanel" aria-labelledby="tab-crono" hidden>
+                <div class="anillo" id="crono-anillo">
+                    <span class="anillo__tiempo" id="crono-tiempo">00:00<small>.00</small></span>
+                </div>
+                <div class="botones">
+                    <button class="boton" id="crono-vuelta" disabled>Vuelta</button>
+                    <button class="boton boton--primario boton--grande" id="crono-inicio">Iniciar</button>
+                    <button class="boton" id="crono-reiniciar" disabled>Reiniciar</button>
+                </div>
+                <p class="atajos"><kbd>Espacio</kbd> iniciar/pausar · <kbd>V</kbd> vuelta · <kbd>R</kbd> reiniciar</p>
+                <ol class="tarjeta vueltas" id="vueltas" hidden></ol>
+            </section>
+
+            <!-- ========== TEMPORIZADOR ========== -->
+            <section id="panel-temp" class="panel panel--centro" role="tabpanel" aria-labelledby="tab-temp" hidden>
+                <div class="anillo anillo--temp" id="temp-anillo">
+                    <span class="anillo__tiempo" id="temp-tiempo">05:00</span>
+                </div>
+
+                <div class="tarjeta temp-config" id="temp-config">
+                    <div class="temp-campos">
+                        <label>
+                            <input type="number" id="temp-min" min="0" max="599" value="5" inputmode="numeric">
+                            <span>min</span>
+                        </label>
+                        <span class="temp-sep">:</span>
+                        <label>
+                            <input type="number" id="temp-seg" min="0" max="59" value="0" inputmode="numeric">
+                            <span>seg</span>
+                        </label>
+                    </div>
+                    <div class="temp-rapidos" id="temp-rapidos">
+                        <button class="chip" data-min="1">1 min</button>
+                        <button class="chip" data-min="3">3 min</button>
+                        <button class="chip" data-min="5">5 min</button>
+                        <button class="chip" data-min="10">10 min</button>
+                        <button class="chip" data-min="25">25 min</button>
+                    </div>
+                </div>
+
+                <div class="botones">
+                    <button class="boton" id="temp-reiniciar" disabled>Reiniciar</button>
+                    <button class="boton boton--primario boton--grande" id="temp-inicio">Iniciar</button>
+                </div>
+            </section>
+        </main>
+
+        <footer class="pie">Hecho con canvas por <a href="https://github.com/Vini-cio">Vini-cio</a></footer>
+    </div>
+
+    <script src="js/cielo.js"></script>
+    <script src="js/reloj.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
